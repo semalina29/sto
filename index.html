@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стоимость обучения · 18 поток · Школа Александры Самородовой</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E8001D;--red-deep:#B00016;--black:#0a0a0a;--muted:rgba(255,255,255,.6);--line:rgba(255,255,255,.14);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Manrope',sans-serif;background:radial-gradient(130% 130% at 15% 0%,#1b1b1b 0%,var(--black) 60%);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.wrap{width:100%;max-width:600px;}
+.head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px;}
+.school{font-family:'Unbounded',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;line-height:1.6;}
+.school span{color:var(--red);}
+.subhead{margin-top:12px;font-size:.82rem;color:var(--muted);}
+.subhead b{color:#fff;font-weight:700;}
+.card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:24px;padding:34px 30px;text-align:center;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:-90px;right:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(232,0,29,.22),transparent 70%);pointer-events:none;}
+.urg{position:relative;}
+.urg h1{font-family:'Unbounded',sans-serif;font-size:clamp(1.3rem,4.6vw,1.95rem);font-weight:900;line-height:1.18;margin-bottom:12px;}
+.urg h1 em{color:var(--red);font-style:normal;}
+.urg p{font-size:.9rem;line-height:1.6;color:var(--muted);max-width:460px;margin:0 auto 26px;}
+.pricelabel{font-family:'Unbounded',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.price{font-family:'Unbounded',sans-serif;font-size:clamp(2.6rem,10vw,4rem);font-weight:900;line-height:1;letter-spacing:-.01em;}
+.price small{font-size:.42em;font-weight:700;}
+.monthly{margin-top:14px;font-size:1.05rem;font-weight:700;color:#fff;}
+.monthly span{color:var(--red);}
+.foot{margin-top:8px;font-size:.68rem;color:rgba(255,255,255,.42);line-height:1.5;max-width:420px;margin-left:auto;margin-right:auto;}
+.timerbox{margin-top:26px;padding:18px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:16px;}
+.timerlabel{font-size:.72rem;letter-spacing:.05em;color:var(--muted);margin-bottom:12px;text-transform:uppercase;}
+.timer{display:flex;justify-content:center;gap:10px;}
+.tunit{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 6px;min-width:64px;}
+.tnum{font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:900;line-height:1;color:#fff;}
+.tcap{font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:24px;background:var(--red);color:#fff;font-family:'Unbounded',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.03em;padding:1.05rem 1.5rem;border-radius:12px;text-decoration:none;transition:transform .15s,box-shadow .15s;}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(232,0,29,.45);}
+.start{margin-top:18px;font-size:.8rem;color:var(--muted);}
+.start b{color:#fff;}
+.closed .price,.closed .monthly,.closed .foot,.closed .timerbox,.closed .pricelabel{display:none;}
+.closedmsg{display:none;font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:900;color:var(--red);margin:10px 0;}
+.closed .closedmsg{display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="school">Школа <span>Александры Самородовой</span></div>
+    <div class="subhead">Актуальная стоимость обучения на сегодня — <b id="today">—</b></div>
+  </div>
+
+  <div class="card" id="card">
+    <div class="urg">
+      <h1>Сегодня — самая <em>выгодная</em> цена.<br>Дальше только дороже.</h1>
+      <p>Стоимость растёт каждую неделю до старта 5 октября и никогда не опускается. Чем ближе к старту — тем дороже. Дешевле, чем сегодня, уже не будет.</p>
+    </div>
+
+    <div class="pricelabel">Стоимость обучения сейчас</div>
+    <div class="price" id="price">—</div>
+    <div class="closedmsg">Набор на 18 поток закрыт</div>
+    <div class="monthly">в рассрочку от <span id="monthly">—</span>/мес*</div>
+    <div class="foot">* Возможны индивидуальные условия и другой срок рассрочки (24 или 36 месяцев) — уточните у помощника школы.</div>
+
+    <div class="timerbox">
+      <div class="timerlabel">До повышения цены осталось</div>
+      <div class="timer">
+        <div class="tunit"><div class="tnum" id="d">0</div><div class="tcap">дней</div></div>
+        <div class="tunit"><div class="tnum" id="h">0</div><div class="tcap">часов</div></div>
+        <div class="tunit"><div class="tnum" id="m">0</div><div class="tcap">минут</div></div>
+        <div class="tunit"><div class="tnum" id="s">0</div><div class="tcap">секунд</div></div>
+      </div>
+    </div>
+
+    <a class="cta" href="https://t.me/alina_sevalkina" target="_blank" rel="noopener noreferrer">Связаться с помощником школы →</a>
+    <div class="start">Старт обучения — <b>5 октября</b></div>
+  </div>
+</div>
+
+<script>
+// ── РАСПИСАНИЕ ЦЕН (лестница). Меняется только здесь. ──
+// price — полная стоимость, mo — платёж/мес (рассрочка 18 мес). Даты — 00:00 по Москве (МСК).
+const MSK_OFFSET = 3 * 3600 * 1000; // МСК = UTC+3
+function msk(y, m, d){ return Date.UTC(y, m - 1, d, 0, 0, 0) - MSK_OFFSET; } // ms UTC для 00:00 МСК
+
+const SCHEDULE = [
+  { at: msk(2026, 7, 1),  price: 165000, mo: 9200  },
+  { at: msk(2026, 7, 21), price: 168000, mo: 9300  },
+  { at: msk(2026, 7, 28), price: 171000, mo: 9500  },
+  { at: msk(2026, 8, 2),  price: 181000, mo: 10100 },
+  { at: msk(2026, 8, 11), price: 185000, mo: 10300 },
+  { at: msk(2026, 8, 18), price: 189000, mo: 10500 },
+  { at: msk(2026, 8, 25), price: 193000, mo: 10700 },
+  { at: msk(2026, 9, 1),  price: 200000, mo: 11100 },
+  { at: msk(2026, 9, 8),  price: 205000, mo: 11400 },
+  { at: msk(2026, 9, 15), price: 209000, mo: 11600 },
+  { at: msk(2026, 9, 22), price: 213000, mo: 11800 },
+  { at: msk(2026, 9, 29), price: 216000, mo: 12000 },
+  { at: msk(2026, 10, 4), price: 218000, mo: 12100 },
+  { at: msk(2026, 10, 5), price: 220000, mo: 12200 }, // 5–7 октября — максимальная цена
+  { at: msk(2026, 10, 8), price: null,   mo: null  }, // набор закрыт
+];
+
+const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function fmt(n){ return n.toLocaleString('ru-RU').replace(/,/g,' '); }
+
+function todayMSK(){
+  const d = new Date(Date.now() + MSK_OFFSET);
+  return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+}
+
+function currentTier(now){
+  let cur = SCHEDULE[0], next = null;
+  for (let i = 0; i < SCHEDULE.length; i++){
+    if (now >= SCHEDULE[i].at){ cur = SCHEDULE[i]; next = SCHEDULE[i+1] || null; }
+    else break;
+  }
+  return { cur, next };
+}
+
+function render(){
+  const now = Date.now();
+  document.getElementById('today').textContent = todayMSK();
+  const { cur, next } = currentTier(now);
+  const card = document.getElementById('card');
+
+  if (cur.price === null){ // набор закрыт
+    card.classList.add('closed');
+    return;
+  }
+  card.classList.remove('closed');
+  document.getElementById('price').innerHTML = fmt(cur.price) + ' <small>₽</small>';
+  document.getElementById('monthly').textContent = fmt(cur.mo) + ' ₽';
+
+  // таймер до следующей ступени (или до закрытия, если следующая — закрытие)
+  if (next){
+    let diff = Math.max(0, next.at - now);
+    const d = Math.floor(diff / 86400000); diff -= d*86400000;
+    const h = Math.floor(diff / 3600000);  diff -= h*3600000;
+    const m = Math.floor(diff / 60000);    diff -= m*60000;
+    const s = Math.floor(diff / 1000);
+    document.getElementById('d').textContent = d;
+    document.getElementById('h').textContent = h;
+    document.getElementById('m').textContent = m;
+    document.getElementById('s').textContent = s;
+    document.querySelector('.timerbox').style.display = '';
+    document.querySelector('.timerlabel').textContent = (next.price === null) ? 'До закрытия набора осталось' : 'До повышения цены осталось';
+  } else {
+    document.querySelector('.timerbox').style.display = 'none';
+  }
+}
+
+render();
+setInterval(render, 1000);
+</script>
+</body>
+</html>
